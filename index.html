@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>의령군 관광 안내</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --green: #315b46;
+  --green-dark: #244735;
+  --green-light: #eaf0e9;
+  --cream: #f8f7f2;
+  --white: #ffffff;
+  --text: #303a33;
+  --subtext: #707870;
+  --line: #e5e8e1;
+  --gold: #b69a60;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: 'Noto Sans KR', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+header {
+  height: 76px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--white);
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 800;
+  color: var(--green);
+  cursor: pointer;
+}
+
+.logo span {
+  font-weight: 500;
+  color: var(--subtext);
+  font-size: 16px;
+  margin-left: 5px;
+}
+
+nav {
+  display: flex;
+  gap: 8px;
+}
+
+nav button {
+  border: 0;
+  background: transparent;
+  color: #505a52;
+  padding: 12px 17px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  transition: background .2s, color .2s;
+}
+
+nav button:hover,
+nav button.active {
+  background: var(--green-light);
+  color: var(--green-dark);
+}
+
+.hero {
+  min-height: 550px;
+  display: flex;
+  align-items: center;
+  background:
+    linear-gradient(90deg, rgba(20,42,29,.72), rgba(20,42,29,.18)),
+    url('https://www.uiryeong.go.kr/upload_data/board_data/ATTRACTION/176291105291273.jpg')
+    center/cover no-repeat;
+}
+
+.hero-content {
+  width: 100%;
+  max-width: 1200px;
+  margin: auto;
+  padding: 70px 35px;
+  color: white;
+  animation: fadeIn .6s ease;
+}
+
+.hero h1 {
+  font-size: clamp(36px, 5vw, 58px);
+  line-height: 1.4;
+  margin: 0 0 20px;
+  font-weight: 800;
+  letter-spacing: -2px;
+}
+
+.hero p {
+  font-size: 18px;
+  line-height: 1.9;
+  margin-bottom: 30px;
+  color: #f1f3ef;
+}
+
+.main-button {
+  display: inline-block;
+  padding: 14px 25px;
+  border: 0;
+  border-radius: 7px;
+  background: white;
+  color: var(--green-dark);
+  font-size: 16px;
+  font-weight: 700;
+  transition: background .2s;
+}
+
+.main-button:hover {
+  background: var(--green-light);
+}
+
+.quick-menu {
+  max-width: 1100px;
+  width: 90%;
+  margin: -35px auto 0;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 5px 22px rgba(30,50,35,.08);
+  overflow: hidden;
+}
+
+.quick-item {
+  padding: 25px 12px;
+  border: 0;
+  border-right: 1px solid var(--line);
+  background: white;
+  color: var(--green-dark);
+  font-size: 17px;
+  font-weight: 700;
+  transition: background .2s;
+}
+
+.quick-item:last-child {
+  border-right: 0;
+}
+
+.quick-item:hover {
+  background: var(--green-light);
+}
+
+.quick-item small {
+  display: block;
+  margin-top: 7px;
+  font-size: 13px;
+  color: var(--subtext);
+  font-weight: 400;
+}
+
+.home-intro {
+  padding: 90px 20px 80px;
+  text-align: center;
+}
+
+.home-intro h2 {
+  font-size: 30px;
+  color: var(--green-dark);
+  margin: 0 0 15px;
+}
+
+.home-intro p {
+  color: var(--subtext);
+  line-height: 1.9;
+  margin-bottom: 25px;
+}
+
+.content-section {
+  display: none;
+  min-height: 65vh;
+  padding: 75px 7% 100px;
+}
+
+.content-section.visible {
+  display: block;
+  animation: fadeIn .35s ease;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.section-heading h2 {
+  font-size: 34px;
+  color: var(--green-dark);
+  margin: 0 0 13px;
+}
+
+.section-heading p {
+  color: var(--subtext);
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.place-grid {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.place-card {
+  border: 1px solid var(--line);
+  padding: 0;
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  text-align: left;
+  transition: transform .2s, box-shadow .2s;
+}
+
+.place-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 22px rgba(30,50,35,.1);
+}
+
+.place-card img {
+  display: block;
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+}
+
+.place-info {
+  padding: 21px;
+}
+
+.place-info h3 {
+  margin: 0 0 9px;
+  color: var(--green-dark);
+  font-size: 21px;
+}
+
+.place-info p {
+  color: var(--subtext);
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.more {
+  display: inline-block;
+  margin-top: 15px;
+  color: var(--green);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.course-grid {
+  max-width: 1100px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.course-card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 28px;
+}
+
+.course-card h3 {
+  color: var(--green-dark);
+  font-size: 22px;
+  margin: 0 0 15px;
+}
+
+.course-card p {
+  color: var(--subtext);
+  line-height: 1.8;
+  font-size: 15px;
+}
+
+.course-card .route {
+  color: var(--green);
+  font-weight: 700;
+}
+
+.sub-button {
+  margin-top: 12px;
+  padding: 11px 18px;
+  border: 1px solid var(--green);
+  background: white;
+  color: var(--green);
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.sub-button:hover {
+  background: var(--green-light);
+}
+
+.story-grid {
+  max-width: 1050px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.story-card {
+  padding: 25px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+
+.story-card h3 {
+  color: var(--green-dark);
+  font-size: 20px;
+  margin: 0 0 12px;
+}
+
+.story-card p {
+  color: var(--subtext);
+  font-size: 15px;
+  line-height: 1.9;
+  margin: 0;
+}
+
+.detail-section {
+  display: none;
+  padding: 60px 7% 100px;
+  min-height: 65vh;
+}
+
+.detail-section.visible {
+  display: block;
+  animation: fadeIn .35s ease;
+}
+
+.back-button {
+  margin-bottom: 30px;
+  padding: 11px 18px;
+  border: 1px solid var(--line);
+  background: white;
+  border-radius: 6px;
+  color: var(--green);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.detail-layout {
+  max-width: 1100px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.detail-layout img {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.detail-text h2 {
+  font-size: 36px;
+  color: var(--green-dark);
+  margin: 0 0 20px;
+}
+
+.detail-text p {
+  color: var(--subtext);
+  font-size: 17px;
+  line-height: 2;
+  white-space: pre-line;
+}
+
+.tour-box {
+  max-width: 1000px;
+  margin: auto;
+  padding: 55px 25px;
+  background: var(--green-light);
+  border-radius: 12px;
+  text-align: center;
+}
+
+.tour-box h2 {
+  color: var(--green-dark);
+  font-size: 30px;
+  margin: 0 0 15px;
+}
+
+.tour-box p {
+  color: var(--subtext);
+  line-height: 1.9;
+  margin-bottom: 25px;
+}
+
+.tour-button {
+  padding: 14px 25px;
+  background: var(--green);
+  color: white;
+  border: 0;
+  border-radius: 7px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.tour-button:hover {
+  background: var(--green-dark);
+}
+
+footer {
+  padding: 35px 20px;
+  text-align: center;
+  background: #263f31;
+  color: #e5eae4;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+footer strong {
+  font-size: 18px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media(max-width: 850px) {
+  header {
+    height: auto;
+    min-height: 75px;
+    padding: 15px 5%;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  nav {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  nav button {
+    white-space: nowrap;
+    padding: 10px 12px;
+  }
+
+  .hero {
+    min-height: 470px;
+  }
+
+  .place-grid,
+  .course-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .detail-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-layout img {
+    height: 330px;
+  }
+}
+
+@media(max-width: 560px) {
+  .quick-menu {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .quick-item:nth-child(2) {
+    border-right: 0;
+  }
+
+  .quick-item:nth-child(-n+2) {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .place-grid,
+  .course-grid,
+  .story-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .content-section {
+    padding: 60px 5%;
+  }
+
+  .section-heading h2 {
+    font-size: 28px;
+  }
+
+  .hero-content {
+    padding: 55px 7%;
+  }
+
+  .hero p {
+    font-size: 16px;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo" onclick="goHome()">의령군 <span>관광 안내</span></div>
+
+  <nav>
+    <button class="active" data-menu="home" onclick="goHome()">처음 화면</button>
+    <button data-menu="places" onclick="showSection('places')">관광명소</button>
+    <button data-menu="courses" onclick="showSection('courses')">추천 코스</button>
+    <button data-menu="stories" onclick="showSection('stories')">의령 이야기</button>
+    <button data-menu="tour" onclick="showSection('tour')">3D 투어</button>
+  </nav>
+</header>
+
+<main id="homeScreen">
+  <div class="hero">
+    <div class="hero-content">
+      <h1>자연과 역사가 함께하는<br>아름다운 의령</h1>
+      <p>
+        여유로운 자연 속에서 만나는 의령의 아름다움<br>
+        역사와 문화가 살아 숨 쉬는 의령으로 여행을 떠나보세요.
+      </p>
+      <button class="main-button" onclick="showSection('places')">
+        관광명소 둘러보기
+      </button>
+    </div>
+  </div>
+
+  <div class="quick-menu">
+    <button class="quick-item" onclick="showSection('places')">
+      관광명소
+      <small>의령의 대표 여행지</small>
+    </button>
+    <button class="quick-item" onclick="showSection('courses')">
+      추천 코스
+      <small>여행 코스 안내</small>
+    </button>
+    <button class="quick-item" onclick="showSection('stories')">
+      의령 이야기
+      <small>역사와 문화</small>
+    </button>
+    <button class="quick-item" onclick="showSection('tour')">
+      3D 투어
+      <small>가상 여행 체험</small>
+    </button>
+  </div>
+
+  <div class="home-intro">
+    <h2>의령의 특별한 매력을 만나보세요</h2>
+    <p>
+      아름다운 자연과 오랜 역사가 어우러진 의령.<br>
+      다양한 관광명소와 이야기를 통해 새로운 여행을 시작해 보세요.
+    </p>
+    <button class="main-button" onclick="showSection('places')">
+      의령 여행 시작하기
+    </button>
+  </div>
+</main>
+
+<section id="places" class="content-section">
+  <div class="section-heading">
+    <h2>의령 관광명소</h2>
+    <p>가보고 싶은 장소를 선택하면 자세한 정보를 확인할 수 있습니다.</p>
+  </div>
+  <div class="place-grid" id="placeGrid"></div>
+</section>
+
+<section id="courses" class="content-section">
+  <div class="section-heading">
+    <h2>의령 추천 여행 코스</h2>
+    <p>의령의 자연과 역사, 문화를 따라 여행해 보세요.</p>
+  </div>
+
+  <div class="course-grid">
+    <article class="course-card">
+      <h3>의령 대표 명소 코스</h3>
+      <p class="route">솥바위 → 충익사 → 의령 구름다리</p>
+      <p>의령의 대표적인 관광명소를 둘러보며 지역의 상징과 아름다운 풍경을 만나는 코스입니다.</p>
+      <button class="sub-button" onclick="showCourse(0)">자세히 보기</button>
+    </article>
+
+    <article class="course-card">
+      <h3>자연 힐링 코스</h3>
+      <p class="route">한우산 → 일붕사</p>
+      <p>아름다운 산과 특별한 사찰을 둘러보며 자연 속에서 여유를 느끼는 코스입니다.</p>
+      <button class="sub-button" onclick="showCourse(1)">자세히 보기</button>
+    </article>
+
+    <article class="course-card">
+      <h3>역사와 문화 코스</h3>
+      <p class="route">충익사 → 솥바위 → 의령 구름다리</p>
+      <p>의병의 역사와 의령의 상징적인 장소를 함께 둘러보는 문화 여행 코스입니다.</p>
+      <button class="sub-button" onclick="showCourse(2)">자세히 보기</button>
+    </article>
+  </div>
+</section>
+
+<section id="stories" class="content-section">
+  <div class="section-heading">
+    <h2>의령 이야기</h2>
+    <p>의령에 담긴 역사와 문화, 자연의 이야기를 만나보세요.</p>
+  </div>
+
+  <div class="story-grid">
+    <article class="story-card">
+      <h3>의병의 고장, 의령</h3>
+      <p>의령은 임진왜란 당시 곽재우 장군을 비롯한 의병들이 나라를 지키기 위해 일어선 역사적인 고장입니다. 의병의 숭고한 정신이 오늘날까지 이어지고 있습니다.</p>
+    </article>
+
+    <article class="story-card">
+      <h3>남강과 솥바위</h3>
+      <p>남강 위에 자리한 솥바위는 의령을 대표하는 명소입니다. 솥을 닮은 독특한 모양과 함께 지역의 다양한 이야기가 전해지는 곳입니다.</p>
+    </article>
+
+    <article class="story-card">
+      <h3>산과 자연의 아름다움</h3>
+      <p>한우산을 비롯한 의령의 산과 자연은 사계절마다 색다른 풍경을 선사합니다. 맑은 공기와 탁 트인 전망을 즐겨보세요.</p>
+    </article>
+
+    <article class="story-card">
+      <h3>절벽 속의 사찰, 일붕사</h3>
+      <p>일붕사는 독특한 동굴 법당과 주변의 자연경관으로 알려진 사찰입니다. 의령에서 만나는 특별한 문화와 자연의 공간입니다.</p>
+    </article>
+
+    <article class="story-card">
+      <h3>의령의 맛있는 먹거리</h3>
+      <p>의령의 대표 먹거리인 망개떡과 의령 소바를 맛보세요. 지역의 전통과 정성이 담긴 특별한 미식 여행을 즐길 수 있습니다.</p>
+    </article>
+
+    <article class="story-card">
+      <h3>구름다리 산책</h3>
+      <p>의령 구름다리에서는 주변의 아름다운 자연 풍경을 감상할 수 있습니다. 여유롭게 걸으며 의령의 매력을 느껴보세요.</p>
+    </article>
+  </div>
+</section>
+
+<section id="tour" class="content-section">
+  <div class="section-heading">
+    <h2>의령 3D 가상 투어</h2>
+    <p>가상 공간에서 의령의 관광지를 둘러보세요.</p>
+  </div>
+
+  <div class="tour-box">
+    <h2>화면으로 먼저 만나는 의령</h2>
+    <p>
+      실제 여행을 떠나기 전 가상 공간에서 의령의 관광지를 둘러볼 수 있습니다.<br>
+      아래 버튼을 누르면 3D 투어 사이트로 이동합니다.
+    </p>
+    <button class="tour-button" onclick="open3DTour()">
+      3D 투어 시작하기
+    </button>
+  </div>
+</section>
+
+<section id="detail" class="detail-section">
+  <button class="back-button" onclick="backToList()">← 이전 화면으로</button>
+  <div id="detailContent"></div>
+</section>
+
+<footer>
+  <strong>의령군 관광 안내</strong><br>
+  자연과 역사가 함께하는 아름다운 의령<br>
+  관광 사진 및 정보의 출처와 이용 조건은 게시 전 확인해 주세요.
+</footer>
+
+<script>
+const TOUR_URL = "https://uiryeong-tour.vercel.app/";
+
+const places = [
+  {
+    name: "솥바위",
+    image: "https://www.uiryeong.go.kr/upload_data/board_data/ATTRACTION/176290910360832.jpg",
+    summary: "남강 위에 자리한 의령의 상징적인 바위",
+    description: "솥을 닮은 독특한 형태로 유명한 솥바위는 의령을 대표하는 관광 명소입니다. 남강의 아름다운 풍경과 함께 의령의 상징적인 장소를 만나보세요."
+  },
+  {
+    name: "충익사",
+    image: "https://www.uiryeong.go.kr/upload_data/board_data/ATTRACTION/146830231272735.jpg",
+    summary: "의병의 숭고한 정신을 기리는 역사 공간",
+    description: "충익사는 임진왜란 당시 나라를 위해 싸운 의병들의 정신을 기리는 곳입니다. 의령의 역사와 충절을 느낄 수 있는 의미 있는 장소입니다."
+  },
+  {
+    name: "의령 구름다리",
+    image: "https://www.uiryeong.go.kr/upload_data/board_data/ATTRACTION/145380226124837.jpg",
+    summary: "아름다운 풍경을 감상하는 의령의 명소",
+    description: "의령 구름다리는 주변의 자연경관을 감상하며 산책하기 좋은 관광 명소입니다. 다리 위에서 의령의 풍경을 색다르게 즐겨보세요."
+  },
+  {
+    name: "한우산",
+    image: "https://www.uiryeong.go.kr/upload_data/board_data/ATTRACTION/176291105291273.jpg",
+    summary: "탁 트인 전망과 아름다운 자연을 만나는 곳",
+    description: "한우산은 사계절 아름다운 풍경을 자랑하는 의령의 대표적인 자연 관광지입니다. 드넓은 산세와 맑은 공기 속에서 자연의 여유를 느껴보세요."
+  },
+  {
+    name: "일붕사",
+    image: "https://www.uiryeong.go.kr/upload_data/board_data/ATTRACTION/145380257642264.jpg",
+    summary: "독특한 동굴 법당으로 알려진 사찰",
+    description: "일붕사는 기암절벽과 어우러진 독특한 사찰 풍경으로 유명합니다. 자연과 불교문화가 조화를 이루는 특별한 공간을 둘러보세요."
+  }
+];
+
+const courses = [
+  {
+    name: "의령 대표 명소 코스",
+    places: ["솥바위", "충익사", "의령 구름다리"],
+    description: "의령을 처음 방문하는 여행객에게 추천하는 코스입니다. 의령의 상징적인 풍경과 역사적인 장소를 함께 둘러보며 의령의 매력을 느껴보세요."
+  },
+  {
+    name: "자연 힐링 코스",
+    places: ["한우산", "일붕사"],
+    description: "자연 속에서 여유를 즐기고 싶은 분들을 위한 코스입니다. 한우산의 아름다운 산세를 감상하고 일붕사의 독특한 자연경관을 만나보세요."
+  },
+  {
+    name: "역사와 문화 코스",
+    places: ["충익사", "솥바위", "의령 구름다리"],
+    description: "의령의 역사와 문화를 함께 경험하는 코스입니다. 의병의 정신을 기리는 충익사와 의령의 상징적인 명소를 둘러보세요."
+  }
+];
+
+function setActiveMenu(name) {
+  document.querySelectorAll("nav button").forEach(button => {
+    button.classList.toggle("active", button.dataset.menu === name);
+  });
+}
+
+function hideSections() {
+  document.querySelectorAll(".content-section, .detail-section").forEach(section => {
+    section.classList.remove("visible");
+  });
+  document.getElementById("homeScreen").style.display = "none";
+}
+
+function goHome() {
+  document.getElementById("homeScreen").style.display = "block";
+
+  document.querySelectorAll(".content-section, .detail-section").forEach(section => {
+    section.classList.remove("visible");
+  });
+
+  setActiveMenu("home");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function showSection(id) {
+  hideSections();
+
+  document.getElementById(id).classList.add("visible");
+  setActiveMenu(id);
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function renderPlaces() {
+  const grid = document.getElementById("placeGrid");
+
+  grid.innerHTML = places.map((place, index) => `
+    <button class="place-card" onclick="showDetail(${index})">
+      <img src="${place.image}" alt="${place.name}" loading="lazy">
+      <div class="place-info">
+        <h3>${place.name}</h3>
+        <p>${place.summary}</p>
+        <span class="more">자세히 보기 →</span>
+      </div>
+    </button>
+  `).join("");
+}
+
+function showDetail(index) {
+  const place = places[index];
+
+  hideSections();
+  setActiveMenu("places");
+
+  document.getElementById("detailContent").innerHTML = `
+    <div class="detail-layout">
+      <img src="${place.image}" alt="${place.name}">
+      <div class="detail-text">
+        <h2>${place.name}</h2>
+        <p>${place.description}</p>
+        <button class="tour-button" onclick="openPlaceTour('${place.name}')">
+          3D 투어에서 둘러보기
+        </button>
+      </div>
+    </div>
+  `;
+
+  document.getElementById("detail").classList.add("visible");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function backToList() {
+  showSection("places");
+}
+
+function showCourse(index) {
+  const course = courses[index];
+
+  hideSections();
+  setActiveMenu("courses");
+
+  document.getElementById("detailContent").innerHTML = `
+    <div class="detail-layout">
+      <div class="detail-text">
+        <h2>${course.name}</h2>
+        <p><strong>여행 순서</strong><br>${course.places.join(" → ")}</p>
+        <p>${course.description}</p>
+        <button class="sub-button" onclick="showSection('places')">
+          관광명소 살펴보기
+        </button>
+      </div>
+      <div class="tour-box">
+        <h2>추천 여행 순서</h2>
+        ${course.places.map((name, i) => `
+          <p style="font-size:18px;color:#315b46;font-weight:700;">
+            ${i + 1}. ${name}
+          </p>
+        `).join("")}
+      </div>
+    </div>
+  `;
+
+  document.getElementById("detail").classList.add("visible");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function open3DTour() {
+  window.open(TOUR_URL, "_blank", "noopener,noreferrer");
+}
+
+function openPlaceTour(placeName) {
+  try {
+    sessionStorage.setItem("uiryeongTourPlace", placeName);
+  } catch (error) {
+    // 저장을 지원하지 않는 환경에서는 3D 투어만 엽니다.
+  }
+
+  window.open(TOUR_URL, "_blank", "noopener,noreferrer");
+}
+
+renderPlaces();
+</script>
+
+</body>
+</html>
